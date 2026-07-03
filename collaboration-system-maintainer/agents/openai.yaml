@@ -1,0 +1,7 @@
+﻿interface:
+  display_name: "Collaboration System Maintainer"
+  short_description: "Maintain local agent collaboration memory"
+  default_prompt: "Use $collaboration-system-maintainer to capture what is worth preserving from this task."
+
+policy:
+  allow_implicit_invocation: true

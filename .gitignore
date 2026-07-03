@@ -1,0 +1,16 @@
+﻿# Local/private collaboration memory folders.
+# Keep the public examples under examples/ tracked.
+/collaboration-system/
+/协作系统/
+
+# Archives and local packaging output.
+*.zip
+*.7z
+*.rar
+
+# OS/editor noise.
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
