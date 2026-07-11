@@ -1,15 +1,5 @@
-﻿# Failure Modes
+﻿# Project Failure Modes
 
-Use this file for recurring problems and how future agents should prevent them.
+Use this file for project-based failure modes and protections.
 
-## Template
-
-```text
-Problem:
-
-Trigger:
-
-Prevention:
-
-Verification:
-```
+Cross-project Agent-user collaboration failures belong in `long-term-memory/04-failure-modes.md`.

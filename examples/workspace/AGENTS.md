@@ -8,6 +8,10 @@ If it exists, read:
 - `collaboration-system/collaboration-entry.md`
 - `collaboration-system/long-term-memory/00-index.md`
 
+If the task involves a concrete project, also read the matching file under:
+
+- `collaboration-system/review/project-retrospectives/`
+
 If it does not exist, ask the user where the collaboration system is. Do not create one unless the user explicitly asks to initialize or create it.
 
 Use short-term capture when the user says:
@@ -23,4 +27,7 @@ Use full maintenance when the user says:
 - "maintain collaboration memory"
 - "organize long-term memory"
 
-Keep memory notes short, factual, and useful for future work. Preserve user working style, SOPs, decisions, workflows, and recurring failure modes when they affect how future agents should work.
+Route memory correctly:
+
+- Project facts, project SOPs, project cases, platform operation steps, and project failure modes go to `review/`.
+- User preferences, communication habits, decision standards, collaboration profile, and preferred Agent workflow order go to `long-term-memory/`.

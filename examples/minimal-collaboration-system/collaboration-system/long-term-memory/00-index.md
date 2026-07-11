@@ -1,12 +1,14 @@
 ﻿# Long-Term Memory Index
 
-This index helps agents find useful memory quickly.
+This directory records user-and-Agent collaboration patterns, not concrete project details.
 
 ## Files
 
-- `01-user-preferences.md`: durable user preferences and work style notes.
-- `02-project-notes/`: one file per project.
-- `03-decisions/`: dated decision records.
-- `04-failure-modes.md`: recurring mistakes and protections.
-- `05-workflows.md`: repeatable workflows.
-- `06-inbox.md`: useful notes waiting to be organized.
+- `01-user-preferences.md`: stable user preferences.
+- `02-collaboration-profile.md`: work style, communication traits, and Agent collaboration advice.
+- `03-decision-standards.md`: durable decision standards and tradeoff preferences.
+- `04-failure-modes.md`: cross-project collaboration failure modes and protections.
+- `05-workflows.md`: daily communication habits and preferred Agent workflow order.
+- `06-inbox.md`: notes waiting to be classified.
+
+Project details belong in `review/`.

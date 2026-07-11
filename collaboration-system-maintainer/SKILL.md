@@ -1,6 +1,6 @@
 ﻿---
 name: collaboration-system-maintainer
-description: Maintain a portable local collaboration-memory folder for AI agent work. Use when the user asks to initialize, update, organize, or maintain a collaboration system; asks what is worth preserving, worth remembering, worth capturing, 值得沉淀, or 可以沉淀 from the current task; asks to update long-term memory, update collaboration system, maintain collaboration memory, 整理长期记忆库, 更新协作系统, or 维护协作系统; or asks to preserve working style, SOPs, collaboration preferences, decision standards, and behavior patterns as action-oriented memory. The skill locates or initializes a user-owned collaboration-system folder outside the skill root, preserves existing content, and updates review files, long-term memory, project notes, decisions, workflows, templates, and user-profile observations.
+description: Maintain a portable local collaboration-memory system for AI agent work. Use when the user asks to initialize, update, organize, or maintain a collaboration system; asks what is worth preserving, worth remembering, worth capturing, 值得沉淀, or 可以沉淀 from the current task; asks to update long-term memory, update collaboration system, maintain collaboration memory, 整理长期记忆库, 更新协作系统, or 维护协作系统; or asks to preserve project retrospectives, user preferences, collaboration profiles, decision standards, communication habits, SOPs, and Agent-user workflow rules as action-oriented memory. The skill locates or initializes a user-owned collaboration-system folder outside the skill root, preserves existing content, and routes project-based content to review while routing user-and-Agent collaboration patterns to long-term-memory.
 ---
 
 # Collaboration System Maintainer
@@ -8,6 +8,15 @@ description: Maintain a portable local collaboration-memory folder for AI agent 
 Maintain a portable local collaboration-memory folder. The default English folder name is `collaboration-system`. Chinese users may use `协作系统`. The folder location is variable; the folder name should be stable within a workspace.
 
 Do not store user memory inside this skill folder. Treat the skill as the tool and the collaboration-system folder as the user's data.
+
+## Core Model
+
+The collaboration system has two main knowledge areas:
+
+- `review/` is project-based. It stores project maps, project retrospectives, project-specific SOPs, representative project cases, project failure modes, and project asset indexes.
+- `long-term-memory/` is user-and-collaboration based. It stores the user's preferences, collaboration profile, decision standards, cross-project failure protections, daily communication habits, and preferred Agent workflow order.
+
+Concrete project content must not be written into `long-term-memory/`.
 
 ## Operating Modes
 
@@ -17,9 +26,10 @@ Trigger this mode when the user says phrases like:
 
 - `what is worth preserving`
 - `what should be remembered`
+- `what is worth capturing`
+- `anything worth capturing?`
 - `capture this task`
 - `save the useful takeaways`
-- `anything worth capturing?`
 - `值得沉淀`
 - `可以沉淀`
 - `有什么要记住`
@@ -31,20 +41,22 @@ Default behavior:
 
 1. Locate the target collaboration-system folder.
 2. Read its entry file and long-term-memory index if they exist.
-3. Decide whether the current task contains information worth preserving: task facts, collaboration rules, reusable workflows, or user working-style/profile observations.
-4. Update only the smallest relevant memory file.
-5. Do not rewrite broad review files or reorganize the whole system.
-6. Report what was captured and what was intentionally not captured.
+3. If the task involves a concrete project, read `review/project-retrospectives/<project>.md` when available.
+4. Decide whether the current task contains information worth preserving: project facts, project-derived SOP, user preferences, communication habits, decision standards, or Agent collaboration patterns.
+5. Update only the smallest relevant file.
+6. Do not rewrite broad review files or reorganize the whole system unless explicitly requested.
+7. Report what was captured and what was intentionally not captured.
 
 Prefer writing to:
 
+- `review/project-retrospectives/<project>.md`
+- `review/03-effective-sop.md`
 - `long-term-memory/01-user-preferences.md`
-- `long-term-memory/02-project-notes/<project>.md`
+- `long-term-memory/02-collaboration-profile.md`
+- `long-term-memory/03-decision-standards.md`
 - `long-term-memory/04-failure-modes.md`
 - `long-term-memory/05-workflows.md`
 - `long-term-memory/06-inbox.md`
-
-For Chinese folder templates, map these to `长期记忆库/01_用户偏好.md`, `长期记忆库/02_项目记忆/`, `长期记忆库/04_踩坑与防护.md`, `长期记忆库/05_常用工作流.md`, and `长期记忆库/06_待沉淀信息.md`.
 
 ### Full Maintenance Mode
 
@@ -53,7 +65,7 @@ Trigger this mode when the user says phrases like:
 - `update collaboration system`
 - `maintain collaboration memory`
 - `organize long-term memory`
-- `refresh project memory`
+- `refresh project retrospective`
 - `update agent memory`
 - `整理长期记忆库`
 - `更新协作系统`
@@ -68,12 +80,10 @@ Default behavior:
 2. Check required folders and files.
 3. Read `human read first.md`, the system entry file, and the long-term-memory index.
 4. Review the inbox file and move clear items to proper files.
-5. Update project memory files when project state changed.
-6. Add decision records for durable decisions.
-7. Update indexes when files are added or renamed.
-8. Update review files only when the system-level collaboration pattern changed.
-9. Check whether the task reveals stable user working style, SOP, decision standards, or collaboration preferences, and route those observations into the existing best-fit files.
-10. Report every file created or updated.
+5. Update project-based review files when project state changed.
+6. Update long-term user/collaboration memory when user preferences, communication habits, decision standards, or Agent workflow rules changed.
+7. Update indexes when files are added, renamed, moved, or deleted.
+8. Report every file created, moved, deleted, or updated.
 
 ### Initialization Mode
 
@@ -108,13 +118,16 @@ collaboration-system/
 ├── review/
 │   ├── 00-overview.md
 │   ├── 01-collaboration-style.md
+│   ├── 02-project-map.md
+│   ├── project-retrospectives/
 │   ├── 03-effective-sop.md
+│   ├── 04-case-retrospective.md
 │   └── 05-failure-modes.md
 ├── long-term-memory/
 │   ├── 00-index.md
 │   ├── 01-user-preferences.md
-│   ├── 02-project-notes/
-│   ├── 03-decisions/
+│   ├── 02-collaboration-profile.md
+│   ├── 03-decision-standards.md
 │   ├── 04-failure-modes.md
 │   ├── 05-workflows.md
 │   └── 06-inbox.md
@@ -125,7 +138,7 @@ collaboration-system/
     └── memory-entry-template.md
 ```
 
-Chinese users may use the equivalent Chinese names shown in `examples/minimal-collaboration-system/`.
+Chinese users may use equivalent Chinese names.
 
 If a required file is missing during initialization, create a concise default version. If it exists, preserve it.
 
@@ -133,13 +146,11 @@ If a required file is missing during initialization, create a concise default ve
 
 Preserve information when it will likely help future work, including:
 
+- concrete project facts, project status, project SOPs, project cases, project failure modes, and project asset indexes
 - durable user preferences
-- user working style, SOP, decision standards, collaboration preferences, or repeated behavior patterns that affect how agents should work with the user
-- project purpose, location, status, or entry points
-- decisions that should not be re-litigated
-- tested workflows or commands
-- recurring failure modes and protections
-- reusable templates or human-facing instructions
+- user communication habits, collaboration profile, decision standards, risk preferences, and preferred Agent workflow order
+- cross-project collaboration failure modes and protections
+- reusable human-facing instructions
 - changes to how the collaboration system itself should work
 
 Do not preserve:
@@ -154,9 +165,30 @@ Do not preserve:
 Use these tests:
 
 - Three months later, would this note help avoid repeated explanation or repeated mistakes?
-- Does this note reveal a stable user working style, SOP, decision standard, collaboration preference, or behavior pattern that should change how future agents work?
+- Does this note help future Agents understand a project or understand how to work with the user?
 
 If both answers are no, skip it.
+
+## Routing Decision Rules
+
+Before writing, classify the note by its future use. Do not route only by keywords.
+
+Core routing:
+
+- Project-based content goes to `review/`.
+- User-and-Agent collaboration patterns go to `long-term-memory/`.
+
+Use this decision table:
+
+- If the note answers "what happened in this project, what changed, what state is it in, or what project-specific SOP should be followed", write to `review/project-retrospectives/<project>.md`, `review/02-project-map.md`, `review/03-effective-sop.md`, `review/04-case-retrospective.md`, or `review/05-failure-modes.md`.
+- If the note answers "how to create, configure, develop, import, upload, submit for review, publish, or fill platform fields for a concrete product/project", write to `review/project-retrospectives/<project>.md` or `review/03-effective-sop.md`, not to `long-term-memory/05-workflows.md`.
+- If the note answers "what stable preference, communication habit, decision standard, risk preference, or workflow order does the user have when working with Agents", write to `long-term-memory/01-user-preferences.md`, `long-term-memory/02-collaboration-profile.md`, `long-term-memory/03-decision-standards.md`, or `long-term-memory/05-workflows.md`.
+- If the note answers "what mistake happened because of Agent-user collaboration and how should future Agents prevent it", write to `long-term-memory/04-failure-modes.md` when it is cross-project; write to `review/05-failure-modes.md` when it is mainly project-review evidence.
+- If the correct route is unclear, write a short dated item to `long-term-memory/06-inbox.md` and mark the routing question.
+
+If a note contains both project facts and user collaboration preferences, split it into two entries.
+
+Example: "how to create a mini program project, import it into WeChat DevTools, configure AppID, upload a version, submit for review, or fill platform fields" should be routed to `review/project-retrospectives/<project>.md` or `review/03-effective-sop.md`. If that work reveals the user's stable preference for how Agents should confirm, remind, or verify, summarize that separately in `long-term-memory/`.
 
 ## User Profile Dimension
 
@@ -175,9 +207,7 @@ Collaboration advice:
 <how future agents should act differently>
 ```
 
-Route profile observations into the existing best-fit file first, such as `long-term-memory/01-user-preferences.md`, `review/03-effective-sop.md`, `review/05-failure-modes.md`, or `long-term-memory/05-workflows.md`.
-
-Create a separate user-profile file only if the user explicitly asks for it or if profile observations become too large and scattered to use effectively.
+Route profile observations into `long-term-memory/01-user-preferences.md`, `long-term-memory/02-collaboration-profile.md`, `long-term-memory/03-decision-standards.md`, `long-term-memory/04-failure-modes.md`, or `long-term-memory/05-workflows.md`.
 
 Keep profile notes work-related and action-oriented. Do not make psychological, medical, or diagnostic claims. Label inferences as inferences and keep evidence snippets short.
 
@@ -185,25 +215,27 @@ Keep profile notes work-related and action-oriented. Do not make psychological, 
 
 Route updates as follows:
 
+- Project map/status: `review/02-project-map.md`
+- Project retrospective: `review/project-retrospectives/<project>.md`
+- Project-derived SOP: `review/03-effective-sop.md`
+- Representative project cases: `review/04-case-retrospective.md`
+- Project failure modes: `review/05-failure-modes.md`
 - User preferences: `long-term-memory/01-user-preferences.md`
-- User working-style/profile observations: write to the existing best-fit file first; prefer `long-term-memory/01-user-preferences.md`, `review/03-effective-sop.md`, `review/05-failure-modes.md`, or `long-term-memory/05-workflows.md`
-- Project context: `long-term-memory/02-project-notes/<project>.md`
-- Durable decisions: `long-term-memory/03-decisions/YYYY-MM-DD-topic.md`
-- Failure modes and protections: `long-term-memory/04-failure-modes.md`
-- Reusable workflows: `long-term-memory/05-workflows.md`
+- Collaboration profile: `long-term-memory/02-collaboration-profile.md`
+- Decision standards: `long-term-memory/03-decision-standards.md`
+- Cross-project collaboration failure modes: `long-term-memory/04-failure-modes.md`
+- Daily communication habits and preferred Agent workflow order: `long-term-memory/05-workflows.md`
 - Unclassified but potentially useful material: `long-term-memory/06-inbox.md`
-- Index changes: `long-term-memory/00-index.md`
 - Human-facing explanations: `human read first.md` or project-level `human read first.md`
-- Collaboration review changes: `review/` files, only in full maintenance mode or when explicitly requested
 
 ## Writing Rules
 
-- Preserve existing content.
+- Preserve existing content unless the user explicitly asks for cleanup or migration.
 - Prefer appending dated sections over rewriting files.
 - Keep entries short and structured.
 - Separate facts, decisions, inferences, and open questions.
 - Mark uncertain information as pending confirmation.
-- Update indexes when adding project memory or decision files.
+- Update indexes when adding, moving, deleting, or renaming files.
 - Use UTF-8 for Markdown files.
 - If a write would be broad, ambiguous, or destructive, present an update plan first and ask for confirmation.
 
@@ -229,6 +261,8 @@ Mode: short-term capture / full maintenance / initialization
 Collaboration system location: <path>
 Decision: captured / not captured / initialized only / needs confirmation
 Updated files:
+- <path>
+Deleted or moved files:
 - <path>
 Not captured:
 - <reason>

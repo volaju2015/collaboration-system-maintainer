@@ -4,14 +4,24 @@ A Codex/AI-agent skill for maintaining a local collaboration-memory system.
 
 This repository publishes the **tooling and template**, not anyone's private memory. Users keep their own collaboration system locally and decide what to preserve.
 
+## Core Idea
+
+The collaboration system separates two kinds of memory:
+
+- `review/`: project-based retrospectives, project SOPs, project cases, project failure modes, and project asset maps.
+- `long-term-memory/`: user-and-Agent collaboration patterns, user preferences, communication habits, decision standards, and preferred Agent workflow order.
+
+Concrete project steps do not belong in long-term user memory.
+
 ## What It Does
 
 This skill helps an AI agent:
 
 - capture useful takeaways from the current task
-- update long-term collaboration memory
-- maintain project notes, decisions, workflows, and failure-mode notes
-- preserve work-related user preferences and collaboration patterns
+- update project retrospectives
+- maintain long-term collaboration memory
+- preserve user preferences and collaboration patterns
+- keep project content separate from user-and-Agent collaboration memory
 - avoid writing memory into the skill folder itself
 - avoid creating a memory folder unless the user explicitly asks
 
@@ -104,16 +114,6 @@ Your real memory may contain:
 
 For public repositories, share this skill and empty templates only.
 
-## Design Principles
-
-- The skill is the tool; the collaboration system is user-owned data.
-- Memory should be short, structured, and useful for future work.
-- Do not preserve ordinary chat logs.
-- Separate facts, decisions, inferences, and open questions.
-- User-profile notes should be work-related and action-oriented, not diagnostic.
-- Prefer appending dated sections over rewriting existing memory.
-- Ask before broad, ambiguous, or destructive updates.
-
 ## Repository Contents
 
 ```text
@@ -126,6 +126,10 @@ collaboration-system-maintainer/
 examples/
 ├── minimal-collaboration-system/
 │   └── collaboration-system/
+│       ├── review/
+│       │   └── project-retrospectives/
+│       ├── long-term-memory/
+│       └── templates/
 └── workspace/
     └── AGENTS.md
 ```

@@ -2,13 +2,14 @@
 
 Read this file first when working in this collaboration system.
 
-## Operating Rules
+## Core Model
 
-- Keep notes short and useful for future work.
-- Preserve decisions, workflows, user preferences, and recurring failure modes.
-- Separate facts, decisions, inferences, and open questions.
-- Do not store ordinary chat logs.
-- Do not create new folders or broad structures unless the user asks.
+- `review/` is project-based.
+- `long-term-memory/` is user-and-collaboration based.
+
+Project facts, project SOPs, project cases, platform operations, review submission, publishing, and concrete project failure modes go to `review/`.
+
+User preferences, communication habits, decision standards, collaboration profile, and preferred Agent workflow order go to `long-term-memory/`.
 
 ## Trigger Phrases
 

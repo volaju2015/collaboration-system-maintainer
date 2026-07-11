@@ -1,11 +1,5 @@
-﻿# Effective SOP
+﻿# Effective Project SOP
 
-Use this file for repeatable ways of working.
+Use this file for project-derived SOPs: how concrete project delivery, review, publishing, or handoff should be handled.
 
-## Standard Pattern
-
-1. Clarify the goal.
-2. Locate the relevant files or sources.
-3. Make the smallest useful change.
-4. Verify the result.
-5. Preserve useful takeaways when needed.
+Do not use this file for general user preferences; those belong in `long-term-memory/`.

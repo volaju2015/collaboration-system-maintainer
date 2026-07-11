@@ -1,6 +1,8 @@
 ﻿# Workflows
 
-Use this file for repeatable workflows that future agents can follow.
+Use this file for daily communication habits and preferred Agent workflow order.
+
+Do not store concrete project operation steps here.
 
 ## Template
 

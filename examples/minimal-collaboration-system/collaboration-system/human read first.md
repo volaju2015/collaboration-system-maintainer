@@ -2,21 +2,16 @@
 
 This folder is a local collaboration system for work with AI agents.
 
-Its purpose is to help future agents quickly understand how to work with you, what decisions have already been made, which project notes matter, and which mistakes should not be repeated.
+It has two jobs:
 
-## How To Use
-
-Ask the agent:
-
-- "What is worth preserving from this task?"
-- "Update collaboration system."
-- "Maintain collaboration memory."
+1. Keep project retrospectives in `review/`.
+2. Keep long-term user and Agent collaboration memory in `long-term-memory/`.
 
 ## Main Parts
 
 - `collaboration-entry.md`: the first file an agent should read.
-- `review/`: summaries of collaboration style, SOPs, and failure modes.
-- `long-term-memory/`: durable project notes, decisions, workflows, and preferences.
+- `review/`: project map, project retrospectives, project SOPs, cases, and project failure modes.
+- `long-term-memory/`: user preferences, collaboration profile, decision standards, workflows, and cross-project protections.
 - `templates/`: reusable cards for starting, reviewing, and checking work.
 
 ## Important

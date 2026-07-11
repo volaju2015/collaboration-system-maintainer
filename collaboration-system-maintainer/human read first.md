@@ -10,6 +10,14 @@ It helps an AI agent decide what is worth preserving from work and where to writ
 
 It does not include your private memory. It is only the tool.
 
+## The Main Rule
+
+Project-based content goes to `review/`.
+
+User-and-Agent collaboration patterns go to `long-term-memory/`.
+
+That means concrete project steps, platform setup, upload/review/publish procedures, and project status should not be mixed into long-term user memory.
+
 ## When To Use It
 
 Use it after a task when you want to ask:
@@ -34,10 +42,11 @@ Initialize a new collaboration system here.
 
 It can preserve:
 
-- project notes
+- project retrospectives
+- project SOPs
 - user preferences
-- decisions
-- workflows
+- decision standards
+- communication habits
 - recurring failure modes
 - useful templates
 - work-related collaboration patterns
